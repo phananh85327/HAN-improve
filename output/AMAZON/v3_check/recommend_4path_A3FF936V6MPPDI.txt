@@ -1,0 +1,183 @@
+recommend.py: user A3FF936V6MPPDI, products B000002UB2 , top 10
+
+=== han_amazon_lp_v3_f4_a1_s1
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PPCCPP', 'PPUPP', 'PUPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.   8.9410  B000050HS9   The Dynasty: Roc La Familia 2000
+   2.   8.5594  B000000OCL   Stress: The Extinction Agenda
+   3.   8.5388  B000005Z0E   2Pacalypse Now
+   4.   8.4128  B000005Z0G   Strictly 4 My N.I.G.G.A.Z.
+   5.   8.4088  B00000AFF9   Vol. 2, Hard Knock Life
+   6.   8.3115  B00005AQGU   Retaliation, Revenge and Get Back
+   7.   8.3108  B00005AQGM   Death Row: G.H.
+   8.   8.2630  B000063IVW   Bacdafucup, Part II
+   9.   8.1820  B0000013GT   Atliens
+  10.   8.1561  B00008GQDD   Lethal Injection [Bonus Tracks]
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PPCCPP', 'PPUPP', 'PUPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.9616  B000002UAX   The Beatles (The White Album)
+   2.   0.9563  B000002U82   Dark Side of the Moon
+   3.   0.9476  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   4.   0.9420  B000002UAO   Rubber Soul [UK]
+   5.   0.9363  B00006IR69   Forty Licks
+   6.   0.9293  B000002UDB   Magical Mystery Tour
+   7.   0.9122  B000002UAR   Revolver [UK]
+   8.   0.9116  B00008OWZC   How The West Was Won
+   9.   0.9035  B00004Y6O3   1984
+  10.   0.8999  B000002UAC   With the Beatles
+
+=== han_amazon_lp_manual_5_s1
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PP', 'PUP', 'PCP', 'PPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  10.0491  B0000013GT   Atliens
+   2.   9.9398  B0000029GA   Illmatic
+   3.   9.7713  B000000W6Z   Diary
+   4.   9.6259  B00005AQF7   Doggystyle
+   5.   9.6137  B00004XQXB   Reflection Eternal
+   6.   9.4097  B000005AM7   Dr. Octagonecologyst [Dr. Octagon]
+   7.   9.3723  B0000488UG   Supreme Clientele
+   8.   9.2724  B0000004ZA   Midnight Marauders
+   9.   9.1755  B0000024LN   Muddy Waters
+  10.   9.1488  B000067ATC   Under tha Influence
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PP', 'PUP', 'PCP', 'PPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.9471  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   2.   0.9437  B000002UAR   Revolver [UK]
+   3.   0.9349  B000002UAX   The Beatles (The White Album)
+   4.   0.9347  B000024D4S   Wish You Were Here
+   5.   0.9240  B00008OWZC   How The West Was Won
+   6.   0.9189  B000001EKV   Kiss
+   7.   0.9176  B000002UAM   Help
+   8.   0.9175  B000002U82   Dark Side of the Moon
+   9.   0.9132  B000000XB9   "Creedence Clearwater Revival - Chronicle, Vol. 1: The 20 Greatest ...
+  10.   0.9132  B000068PQ0   Yoshimi Battles the Pink Robots
+
+=== han_amazon_lp_rand4_d4_s1
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PCCP', 'PCPPPP', 'PUP', 'PUPPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  10.4445  B000088E6Q   Get Rich or Die Tryin'
+   2.  10.4214  B00005AQEQ   The Chronic
+   3.  10.1836  B00004TB5B   The Marshall Mathers LP
+   4.   9.9929  B0000024JB   Tical
+   5.   9.9427  B00005AQF7   Doggystyle
+   6.   9.8861  B00004XQXB   Reflection Eternal
+   7.   9.8459  B00005AKBY   Devil's Night
+   8.   9.8165  B000003AEQ   The Chronic
+   9.   9.7934  B00004THKW   Quality Control
+  10.   9.7262  B0000029GA   Illmatic
+Loaded HAN embeddings: 48883 products, 53569 users, paths ['PCCP', 'PCPPPP', 'PUP', 'PUPPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.9740  B000002UAM   Help
+   2.   0.9724  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   3.   0.9601  B000002UAX   The Beatles (The White Album)
+   4.   0.9592  B000002UAR   Revolver [UK]
+   5.   0.9493  B000002UAF   A Hard Day's Night (1964 Film)
+   6.   0.9427  B000002UZ1   1967-1970
+   7.   0.9409  B000002UZ0   1962-1966
+   8.   0.9395  B000002UAO   Rubber Soul [UK]
+   9.   0.9378  B000002UDB   Magical Mystery Tour
+  10.   0.9337  B000024D4S   Wish You Were Here
+
+=== m2v_amazon_lp_v3_f4_a1_s1
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PPCCPP', 'PPUPP', 'PUPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  24.3872  B000069KH2   L.A. Confidential Presents: Knoc-Turn'al
+   2.  22.7806  B00005RGL2   God's Favorite
+   3.  22.7301  B000003BZV   F.B.I.
+   4.  22.2318  B000003RDD   Haze Presents NY Reality Check 101
+   5.  22.1860  B00005171L   Ride Wit Us or Collide Wit Us
+   6.  21.6266  B000003BYU   Untouchable
+   7.  21.5157  B00000I8JA   Illegal Business
+   8.  21.4773  B000000119   That's Them
+   9.  20.9168  B0000024IG   Bacdafucup
+  10.  20.7814  B0000508AQ   Underground, Vol. 3: Kings of Memphis
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PPCCPP', 'PPUPP', 'PUPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.5316  B00005UUVG   My Sweet Lord
+   2.   0.5093  B000002UAX   The Beatles (The White Album)
+   3.   0.5086  B000002UAO   Rubber Soul [UK]
+   4.   0.4966  B000002UDB   Magical Mystery Tour
+   5.   0.4890  B00004S9OF   Imagine
+   6.   0.4831  B000002UAR   Revolver [UK]
+   7.   0.4703  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   8.   0.4683  B000002UAC   With the Beatles
+   9.   0.4653  B000002UB6   Let It Be
+  10.   0.4604  B0000026VB   Collected Works
+
+=== m2v_amazon_lp_manual_5_s1
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PP', 'PUP', 'PCP', 'PPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  22.3169  B000068PZQ   Grit & Grind
+   2.  21.7060  B00006IUC2   Dangerous Connection
+   3.  21.3236  B000000545   Hemp Museum
+   4.  20.8763  B000069KH2   L.A. Confidential Presents: Knoc-Turn'al
+   5.  20.8457  B00005JXS3   Against All Odds
+   6.  20.8343  B000003AHL   Unlady Like
+   7.  20.3952  B00004T20P   How the West Was One
+   8.  20.2958  B00005RGL2   God's Favorite
+   9.  20.0489  B00000I8JA   Illegal Business
+  10.  19.8685  B00007G76Z   Ballers (Bonus DVD)
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PP', 'PUP', 'PCP', 'PPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.5640  B000002UZ0   1962-1966
+   2.   0.5402  B000002UZ1   1967-1970
+   3.   0.5399  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   4.   0.5384  B000002UAR   Revolver [UK]
+   5.   0.5346  B000002UDB   Magical Mystery Tour
+   6.   0.5273  B00000K4ES   Yellow Submarine (Songtrack)
+   7.   0.5229  B000002UB6   Let It Be
+   8.   0.5203  B000002UAX   The Beatles (The White Album)
+   9.   0.5185  B000002USZ   Past Masters, Vol. 2
+  10.   0.5169  B00000DMJF   The Beatles (The White Album)
+
+=== m2v_amazon_lp_rand4_d2_s1
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PCCPP', 'PCPCP', 'PPUP']
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  26.7270  B00006F2XA   My Neck My Back (Lick It) [Netherlands]
+   2.  26.1850  B000001FH6   Runaway Slave
+   3.  25.9603  B000069KH2   L.A. Confidential Presents: Knoc-Turn'al
+   4.  24.7748  B00000JCAE   This or That
+   5.  24.6170  B00004ZDTP   Back For The First Time (Clean Version)
+   6.  24.1858  B000068FUT   Nellyville [Clean]
+   7.  23.9243  B00005Q3VZ   Indecent Proposal
+   8.  23.8833  B00004SCVR   The Sanity Annex
+   9.  23.0341  B000007ROG   Don Cartagena
+  10.  22.9707  B00004T20P   How the West Was One
+Loaded metapath2vec embeddings: 48883 products, 53569 users, paths ['PCCPCP', 'PCCPP', 'PCPCP', 'PPUP']
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.5765  B000002UZ1   1967-1970
+   2.   0.5633  B000002UDB   Magical Mystery Tour
+   3.   0.5612  B000002UB6   Let It Be
+   4.   0.5442  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   5.   0.5401  B000002UAO   Rubber Soul [UK]
+   6.   0.5259  B000002UAX   The Beatles (The White Album)
+   7.   0.5252  B000002UZ0   1962-1966
+   8.   0.5187  B00000DMJF   The Beatles (The White Album)
+   9.   0.5160  B000050WZZ   The Beatles 1
+  10.   0.5131  B000002UAR   Revolver [UK]
+
+=== gat_union_s1
+Loaded GAT embeddings: 48883 products, 53569 users, paths []
+Top products for user A3FF936V6MPPDI (excluding 9 seen):
+   1.  13.7404  B00005U2LB   Stillmatic
+   2.  13.6807  B0000029GA   Illmatic
+   3.  13.2887  B00006DTZ8   Nellyville
+   4.  13.0086  B000068TLI   From Illmatic to Stillmatic: The Remixes [EP]
+   5.  12.8368  B00006IGU3   The Lost Tapes
+   6.  12.6890  B00004Z2V3   Ice Cube - Greatest Hits
+   7.  12.4606  B000051XYT   QB Finest
+   8.  12.4163  B000031XCY   Nastradamus
+   9.  12.4155  B000088E6Q   Get Rich or Die Tryin'
+  10.  12.3765  B000002WPH   Enter The Wu-Tang (36 Chambers)
+Loaded GAT embeddings: 48883 products, 53569 users, paths []
+Products similar to B000002UB2 (Abbey Road):
+   1.   0.9962  B000002UAT   Sgt. Pepper's Lonely Hearts Club Band
+   2.   0.9946  B000002UAX   The Beatles (The White Album)
+   3.   0.9893  B000002UAR   Revolver [UK]
+   4.   0.9862  B000002UB6   Let It Be
+   5.   0.9844  B000002UDB   Magical Mystery Tour
+   6.   0.9822  B00005ASHM   Pet Sounds
+   7.   0.9765  B000002UAO   Rubber Soul [UK]
+   8.   0.9761  B00005UKE0   All Things Must Pass [DIGI-PAK EDITION]
+   9.   0.9758  B000002UZ1   1967-1970
+  10.   0.9711  B000000W5L   Exile on Main Street
