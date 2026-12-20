@@ -1,0 +1,157 @@
+Command: python train_han.py --dataset AMAZON --split-seed 1 --graph-dir data\AMAZON\metapath_graphs_v3 --topk 20 --hidden 512 --num-heads 8 --feat-drop 0.2 --attn-drop 0.2 --lr 0.001 --weight-decay 0 --user-tower embedding --batch-size 100000 --vram-fraction 0.9 --stage 150 --patience 10 --min-delta 0.0005 --beta-warmup 15 --arch amazon_lp_manual_8 --seed 3 --save-emb output\AMAZON\v3/han_amazon_lp_manual_8_s3.pt
+Start Time: 2026-12-20_18:12:39
+------------------------------------------------------------
+Namespace(root='data', dataset='AMAZON', target_relation='U,P', paths='', arch='amazon_lp_manual_8', topk=20, graph_dir='data\\AMAZON\\metapath_graphs_v3', split_seed=1, allow_legacy_data=False, num_neg_eval=99, hidden=512, num_heads=8, feat_drop=0.2, attn_drop=0.2, semantic_tau=1.0, beta_warmup=15, independent_init=False, no_grad_ckpt=False, vram_fraction=0.9, lr=0.001, weight_decay=0.0, stage=150, save_emb='output\\AMAZON\\v3/han_amazon_lp_manual_8_s3.pt', user_tower='embedding', patience=10, min_delta=0.0005, batch_size=100000, paper_config=False, gpu=0, cpu=False, seed=3)
+data: data\AMAZON (lsa 256-d titles, leaf categories), nodes per type {0: 48883, 1: 37411, 2: 53569}; split 1: training-edge fingerprint c5f7bccbf61c1b0f
+Loading meta-path graphs from data\AMAZON\metapath_graphs_v3:
+  PUP: 1739431 edges (incl. self-loops); tie-break random (seed 1)
+  PCP: 1655407 edges (incl. self-loops); tie-break random (seed 1)
+  PUPUP: 1802167 edges (incl. self-loops); tie-break random (seed 1)
+  PCPUP: 1875343 edges (incl. self-loops); tie-break random (seed 1)
+HAN_LP(
+  (gats): ModuleList(
+    (0-3): 4 x GATLayer(
+      (fc): Linear(in_features=260, out_features=512, bias=False)
+      (feat_drop): Dropout(p=0.2, inplace=False)
+      (attn_drop): Dropout(p=0.2, inplace=False)
+      (leaky_relu): LeakyReLU(negative_slope=0.2)
+    )
+  )
+  (semantic): SemanticAttention(
+    (project): Sequential(
+      (0): Linear(in_features=512, out_features=128, bias=True)
+      (1): Tanh()
+      (2): Linear(in_features=128, out_features=1, bias=False)
+    )
+  )
+)
+# Params: 28031744
+  0%|          | 0/150 [00:00<?, ?it/s]  1%|          | 1/150 [00:06<16:17,  6.56s/it]  1%|1         | 2/150 [00:12<14:52,  6.03s/it]  2%|2         | 3/150 [00:17<14:22,  5.87s/it]  3%|2         | 4/150 [00:23<14:06,  5.79s/it]  3%|3         | 5/150 [00:29<13:53,  5.75s/it]  4%|4         | 6/150 [00:34<13:44,  5.72s/it]  5%|4         | 7/150 [00:40<13:36,  5.71s/it]  5%|5         | 8/150 [00:46<13:32,  5.72s/it]  6%|6         | 9/150 [00:52<13:25,  5.71s/it]  7%|6         | 10/150 [00:57<13:19,  5.71s/it]  7%|7         | 11/150 [01:03<13:14,  5.72s/it]  8%|8         | 12/150 [01:09<13:09,  5.72s/it]  9%|8         | 13/150 [01:14<13:04,  5.73s/it]  9%|9         | 14/150 [01:20<12:58,  5.73s/it] 10%|#         | 15/150 [01:26<12:53,  5.73s/it] 11%|#         | 16/150 [01:32<12:59,  5.82s/it] 11%|#1        | 17/150 [01:38<13:13,  5.97s/it] 12%|#2        | 18/150 [01:45<13:20,  6.07s/it] 13%|#2        | 19/150 [01:51<13:24,  6.14s/it] 13%|#3        | 20/150 [01:57<13:24,  6.19s/it] 14%|#4        | 21/150 [02:03<13:22,  6.22s/it] 15%|#4        | 22/150 [02:10<13:19,  6.25s/it] 15%|#5        | 23/150 [02:16<13:14,  6.26s/it] 16%|#6        | 24/150 [02:22<13:10,  6.27s/it] 17%|#6        | 25/150 [02:29<13:04,  6.27s/it] 17%|#7        | 26/150 [02:35<12:59,  6.28s/it] 18%|#8        | 27/150 [02:41<12:53,  6.29s/it] 19%|#8        | 28/150 [02:48<12:47,  6.29s/it] 19%|#9        | 29/150 [02:54<12:41,  6.30s/it] 20%|##        | 30/150 [03:00<12:36,  6.30s/it] 21%|##        | 31/150 [03:06<12:28,  6.29s/it] 21%|##1       | 32/150 [03:13<12:22,  6.30s/it] 22%|##2       | 33/150 [03:19<12:16,  6.30s/it] 23%|##2       | 34/150 [03:25<12:10,  6.30s/it] 23%|##3       | 35/150 [03:32<12:03,  6.29s/it] 24%|##4       | 36/150 [03:38<11:57,  6.29s/it] 25%|##4       | 37/150 [03:44<11:51,  6.29s/it] 25%|##5       | 38/150 [03:51<11:45,  6.30s/it] 26%|##6       | 39/150 [03:57<11:39,  6.30s/it] 27%|##6       | 40/150 [04:03<11:33,  6.30s/it] 27%|##7       | 41/150 [04:09<11:26,  6.30s/it] 28%|##8       | 42/150 [04:16<11:20,  6.30s/it] 29%|##8       | 43/150 [04:22<11:13,  6.29s/it] 29%|##9       | 44/150 [04:28<11:07,  6.30s/it] 30%|###       | 45/150 [04:35<11:00,  6.29s/it] 31%|###       | 46/150 [04:41<10:54,  6.30s/it] 31%|###1      | 47/150 [04:47<10:48,  6.30s/it] 32%|###2      | 48/150 [04:54<10:42,  6.30s/it] 33%|###2      | 49/150 [05:00<10:35,  6.29s/it] 33%|###3      | 50/150 [05:06<10:29,  6.30s/it] 34%|###4      | 51/150 [05:12<10:23,  6.30s/it] 35%|###4      | 52/150 [05:19<10:17,  6.30s/it] 35%|###5      | 53/150 [05:25<10:10,  6.30s/it] 36%|###6      | 54/150 [05:31<10:04,  6.30s/it] 37%|###6      | 55/150 [05:38<09:57,  6.29s/it] 37%|###7      | 56/150 [05:44<09:52,  6.30s/it] 38%|###8      | 57/150 [05:50<09:45,  6.29s/it] 39%|###8      | 58/150 [05:56<09:39,  6.30s/it] 39%|###9      | 59/150 [06:03<09:32,  6.30s/it] 40%|####      | 60/150 [06:09<09:27,  6.30s/it] 41%|####      | 61/150 [06:15<09:15,  6.24s/it] 41%|####1     | 62/150 [06:27<11:38,  7.94s/it] 42%|####2     | 63/150 [06:39<13:13,  9.12s/it] 43%|####2     | 64/150 [06:45<11:47,  8.23s/it] 43%|####3     | 65/150 [06:57<13:15,  9.36s/it] 44%|####4     | 66/150 [07:03<11:45,  8.40s/it] 45%|####4     | 67/150 [07:13<12:13,  8.83s/it] 45%|####5     | 68/150 [07:19<10:59,  8.05s/it] 46%|####6     | 69/150 [07:25<10:01,  7.43s/it] 47%|####6     | 70/150 [07:31<09:21,  7.02s/it] 47%|####7     | 71/150 [07:37<08:44,  6.64s/it] 48%|####8     | 72/150 [07:43<08:17,  6.38s/it] 49%|####8     | 73/150 [07:49<08:01,  6.26s/it] 49%|####9     | 74/150 [07:55<07:51,  6.20s/it] 50%|#####     | 75/150 [08:01<07:35,  6.08s/it] 51%|#####     | 76/150 [08:07<07:23,  6.00s/it] 51%|#####1    | 77/150 [08:12<07:12,  5.93s/it] 52%|#####2    | 78/150 [08:18<07:07,  5.94s/it] 53%|#####2    | 79/150 [08:24<07:04,  5.97s/it] 53%|#####3    | 80/150 [08:30<06:58,  5.98s/it] 54%|#####4    | 81/150 [08:37<06:59,  6.08s/it] 55%|#####4    | 82/150 [08:43<06:53,  6.08s/it] 55%|#####4    | 82/150 [08:49<07:18,  6.45s/it]
+Epoch 0, train bpr 0.6812, val bpr 0.6648 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 1, train bpr 0.6455, val bpr 0.6306 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 2, train bpr 0.6046, val bpr 0.5929 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 3, train bpr 0.5623, val bpr 0.5550 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 4, train bpr 0.5212, val bpr 0.5212 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 5, train bpr 0.4850, val bpr 0.4942 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 6, train bpr 0.4573, val bpr 0.4744 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 7, train bpr 0.4364, val bpr 0.4602 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 8, train bpr 0.4202, val bpr 0.4501 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 9, train bpr 0.4072, val bpr 0.4432 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 10, train bpr 0.3983, val bpr 0.4379 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 11, train bpr 0.3902, val bpr 0.4331 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 12, train bpr 0.3822, val bpr 0.4286 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 13, train bpr 0.3755, val bpr 0.4243 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 14, train bpr 0.3687, val bpr 0.4200 | beta PUP:0.250 PCP:0.250 PUPUP:0.250 PCPUP:0.250 (beta warmup)
+Epoch 15, train bpr 0.3613, val bpr 0.4147 | beta PUP:0.286 PCP:0.297 PUPUP:0.192 PCPUP:0.224
+Epoch 16, train bpr 0.3529, val bpr 0.4094 | beta PUP:0.308 PCP:0.334 PUPUP:0.159 PCPUP:0.198
+Epoch 17, train bpr 0.3455, val bpr 0.4045 | beta PUP:0.294 PCP:0.301 PUPUP:0.189 PCPUP:0.216
+Epoch 18, train bpr 0.3380, val bpr 0.3988 | beta PUP:0.296 PCP:0.317 PUPUP:0.175 PCPUP:0.212
+Epoch 19, train bpr 0.3297, val bpr 0.3932 | beta PUP:0.308 PCP:0.317 PUPUP:0.169 PCPUP:0.206
+Epoch 20, train bpr 0.3210, val bpr 0.3873 | beta PUP:0.300 PCP:0.309 PUPUP:0.179 PCPUP:0.212
+Epoch 21, train bpr 0.3117, val bpr 0.3812 | beta PUP:0.302 PCP:0.317 PUPUP:0.177 PCPUP:0.204
+Epoch 22, train bpr 0.3032, val bpr 0.3760 | beta PUP:0.318 PCP:0.300 PUPUP:0.182 PCPUP:0.200
+Epoch 23, train bpr 0.2943, val bpr 0.3703 | beta PUP:0.307 PCP:0.294 PUPUP:0.196 PCPUP:0.203
+Epoch 24, train bpr 0.2854, val bpr 0.3645 | beta PUP:0.308 PCP:0.292 PUPUP:0.193 PCPUP:0.206
+Epoch 25, train bpr 0.2766, val bpr 0.3595 | beta PUP:0.309 PCP:0.279 PUPUP:0.197 PCPUP:0.215
+Epoch 26, train bpr 0.2686, val bpr 0.3546 | beta PUP:0.319 PCP:0.279 PUPUP:0.199 PCPUP:0.203
+Epoch 27, train bpr 0.2628, val bpr 0.3500 | beta PUP:0.306 PCP:0.266 PUPUP:0.215 PCPUP:0.214
+Epoch 28, train bpr 0.2541, val bpr 0.3455 | beta PUP:0.328 PCP:0.275 PUPUP:0.195 PCPUP:0.202
+Epoch 29, train bpr 0.2479, val bpr 0.3412 | beta PUP:0.294 PCP:0.271 PUPUP:0.225 PCPUP:0.210
+Epoch 30, train bpr 0.2424, val bpr 0.3382 | beta PUP:0.326 PCP:0.257 PUPUP:0.212 PCPUP:0.204
+Epoch 31, train bpr 0.2359, val bpr 0.3342 | beta PUP:0.313 PCP:0.257 PUPUP:0.214 PCPUP:0.217
+Epoch 32, train bpr 0.2302, val bpr 0.3309 | beta PUP:0.313 PCP:0.264 PUPUP:0.220 PCPUP:0.203
+Epoch 33, train bpr 0.2241, val bpr 0.3279 | beta PUP:0.307 PCP:0.259 PUPUP:0.232 PCPUP:0.203
+Epoch 34, train bpr 0.2191, val bpr 0.3248 | beta PUP:0.316 PCP:0.258 PUPUP:0.218 PCPUP:0.208
+Epoch 35, train bpr 0.2139, val bpr 0.3223 | beta PUP:0.307 PCP:0.251 PUPUP:0.231 PCPUP:0.211
+Epoch 36, train bpr 0.2097, val bpr 0.3199 | beta PUP:0.309 PCP:0.260 PUPUP:0.234 PCPUP:0.197
+Epoch 37, train bpr 0.2055, val bpr 0.3179 | beta PUP:0.309 PCP:0.248 PUPUP:0.238 PCPUP:0.205
+Epoch 38, train bpr 0.1999, val bpr 0.3154 | beta PUP:0.304 PCP:0.252 PUPUP:0.236 PCPUP:0.208
+Epoch 39, train bpr 0.1973, val bpr 0.3138 | beta PUP:0.311 PCP:0.252 PUPUP:0.241 PCPUP:0.197
+Epoch 40, train bpr 0.1925, val bpr 0.3116 | beta PUP:0.301 PCP:0.253 PUPUP:0.243 PCPUP:0.203
+Epoch 41, train bpr 0.1891, val bpr 0.3103 | beta PUP:0.312 PCP:0.246 PUPUP:0.242 PCPUP:0.200
+Epoch 42, train bpr 0.1849, val bpr 0.3082 | beta PUP:0.302 PCP:0.250 PUPUP:0.248 PCPUP:0.201
+Epoch 43, train bpr 0.1806, val bpr 0.3064 | beta PUP:0.300 PCP:0.255 PUPUP:0.250 PCPUP:0.195
+Epoch 44, train bpr 0.1777, val bpr 0.3058 | beta PUP:0.305 PCP:0.235 PUPUP:0.257 PCPUP:0.203
+Epoch 45, train bpr 0.1751, val bpr 0.3032 | beta PUP:0.295 PCP:0.249 PUPUP:0.248 PCPUP:0.207
+Epoch 46, train bpr 0.1712, val bpr 0.3032 | beta PUP:0.305 PCP:0.236 PUPUP:0.260 PCPUP:0.199
+Epoch 47, train bpr 0.1686, val bpr 0.3014 | beta PUP:0.300 PCP:0.243 PUPUP:0.256 PCPUP:0.201
+Epoch 48, train bpr 0.1648, val bpr 0.3007 | beta PUP:0.303 PCP:0.239 PUPUP:0.257 PCPUP:0.201
+Epoch 49, train bpr 0.1614, val bpr 0.2996 | beta PUP:0.295 PCP:0.238 PUPUP:0.263 PCPUP:0.204
+Epoch 50, train bpr 0.1599, val bpr 0.2990 | beta PUP:0.302 PCP:0.240 PUPUP:0.262 PCPUP:0.195
+Epoch 51, train bpr 0.1564, val bpr 0.2976 | beta PUP:0.297 PCP:0.240 PUPUP:0.260 PCPUP:0.202
+Epoch 52, train bpr 0.1539, val bpr 0.2975 | beta PUP:0.303 PCP:0.232 PUPUP:0.266 PCPUP:0.199
+Epoch 53, train bpr 0.1513, val bpr 0.2962 | beta PUP:0.301 PCP:0.238 PUPUP:0.262 PCPUP:0.199
+Epoch 54, train bpr 0.1484, val bpr 0.2957 | beta PUP:0.298 PCP:0.235 PUPUP:0.268 PCPUP:0.199
+Epoch 55, train bpr 0.1474, val bpr 0.2951 | beta PUP:0.298 PCP:0.234 PUPUP:0.269 PCPUP:0.198
+Epoch 56, train bpr 0.1453, val bpr 0.2941 | beta PUP:0.295 PCP:0.236 PUPUP:0.268 PCPUP:0.200
+Epoch 57, train bpr 0.1429, val bpr 0.2936 | beta PUP:0.295 PCP:0.233 PUPUP:0.272 PCPUP:0.200
+Epoch 58, train bpr 0.1400, val bpr 0.2934 | beta PUP:0.301 PCP:0.234 PUPUP:0.274 PCPUP:0.191
+Epoch 59, train bpr 0.1378, val bpr 0.2921 | beta PUP:0.292 PCP:0.236 PUPUP:0.271 PCPUP:0.202
+Epoch 60, train bpr 0.1364, val bpr 0.2924 | beta PUP:0.301 PCP:0.230 PUPUP:0.272 PCPUP:0.197
+Epoch 61, train bpr 0.1344, val bpr 0.2916 | beta PUP:0.297 PCP:0.233 PUPUP:0.271 PCPUP:0.199
+Epoch 62, train bpr 0.1326, val bpr 0.2912 | beta PUP:0.291 PCP:0.232 PUPUP:0.278 PCPUP:0.199
+Epoch 63, train bpr 0.1312, val bpr 0.2912 | beta PUP:0.300 PCP:0.231 PUPUP:0.274 PCPUP:0.195
+Epoch 64, train bpr 0.1290, val bpr 0.2904 | beta PUP:0.293 PCP:0.230 PUPUP:0.274 PCPUP:0.202
+Epoch 65, train bpr 0.1272, val bpr 0.2912 | beta PUP:0.303 PCP:0.225 PUPUP:0.278 PCPUP:0.194
+Epoch 66, train bpr 0.1254, val bpr 0.2902 | beta PUP:0.292 PCP:0.230 PUPUP:0.280 PCPUP:0.198
+Epoch 67, train bpr 0.1234, val bpr 0.2904 | beta PUP:0.295 PCP:0.228 PUPUP:0.283 PCPUP:0.195
+Epoch 68, train bpr 0.1225, val bpr 0.2893 | beta PUP:0.292 PCP:0.230 PUPUP:0.273 PCPUP:0.206
+Epoch 69, train bpr 0.1213, val bpr 0.2901 | beta PUP:0.296 PCP:0.224 PUPUP:0.283 PCPUP:0.197
+Epoch 70, train bpr 0.1190, val bpr 0.2893 | beta PUP:0.290 PCP:0.228 PUPUP:0.283 PCPUP:0.199
+Epoch 71, train bpr 0.1179, val bpr 0.2899 | beta PUP:0.299 PCP:0.224 PUPUP:0.281 PCPUP:0.196
+Epoch 72, train bpr 0.1169, val bpr 0.2887 | beta PUP:0.291 PCP:0.230 PUPUP:0.277 PCPUP:0.202
+Epoch 73, train bpr 0.1146, val bpr 0.2899 | beta PUP:0.294 PCP:0.220 PUPUP:0.290 PCPUP:0.196
+Epoch 74, train bpr 0.1138, val bpr 0.2888 | beta PUP:0.291 PCP:0.226 PUPUP:0.284 PCPUP:0.199
+Epoch 75, train bpr 0.1125, val bpr 0.2887 | beta PUP:0.300 PCP:0.229 PUPUP:0.277 PCPUP:0.194
+Epoch 76, train bpr 0.1111, val bpr 0.2887 | beta PUP:0.296 PCP:0.224 PUPUP:0.284 PCPUP:0.196
+Epoch 77, train bpr 0.1100, val bpr 0.2883 | beta PUP:0.293 PCP:0.223 PUPUP:0.284 PCPUP:0.201
+Epoch 78, train bpr 0.1089, val bpr 0.2886 | beta PUP:0.299 PCP:0.224 PUPUP:0.285 PCPUP:0.193
+Epoch 79, train bpr 0.1078, val bpr 0.2880 | beta PUP:0.297 PCP:0.225 PUPUP:0.281 PCPUP:0.196
+Epoch 80, train bpr 0.1067, val bpr 0.2879 | beta PUP:0.296 PCP:0.223 PUPUP:0.283 PCPUP:0.198
+Epoch 81, train bpr 0.1056, val bpr 0.2884 | beta PUP:0.296 PCP:0.219 PUPUP:0.288 PCPUP:0.197
+Epoch 82, train bpr 0.1044, val bpr 0.2877 | beta PUP:0.292 PCP:0.224 PUPUP:0.286 PCPUP:0.198
+Early stop at epoch 82 (no val improvement > 0.0005 for 10 epochs)
+average train times 5.603183375783713
+Best epoch 82, val bpr 0.2877
+Semantic attention over meta-paths:
+  PUP: 0.2925
+  PCP: 0.2239
+  PUPUP: 0.2858
+  PCPUP: 0.1978
+Test ranking metrics:
+  Precision@5: 0.1037
+  Recall@5: 0.5186
+  NDCG@5: 0.3803
+  Hit@5: 0.5186
+  Precision@10: 0.0662
+  Recall@10: 0.6623
+  NDCG@10: 0.4268
+  Hit@10: 0.6623
+  Precision@20: 0.0400
+  Recall@20: 0.7997
+  NDCG@20: 0.4616
+  Hit@20: 0.7997
+Per-user ranking metrics (33222 users, positives pooled per user):
+  Precision@5: 0.1428
+  Recall@5: 0.4060
+  NDCG@5: 0.3351
+  Hit@5: 0.5614
+  Precision@10: 0.0987
+  Recall@10: 0.5349
+  NDCG@10: 0.3796
+  Hit@10: 0.6957
+  Precision@20: 0.0648
+  Recall@20: 0.6713
+  NDCG@20: 0.4197
+  Hit@20: 0.8170
+By user training degree:
+  deg=0     (      8 edges)  NDCG@10 0.2861  Hit@10 0.3750
+  deg 1-5   (  15831 edges)  NDCG@10 0.3831  Hit@10 0.5975
+  deg 6-20  (  27948 edges)  NDCG@10 0.4315  Hit@10 0.6615
+  deg>=21   (  38197 edges)  NDCG@10 0.4415  Hit@10 0.6899
+By duplicate-edition twin in train (identical reviewer sets; 0.0% of eval edges have one):
+  no twin in train (  81944 edges)  NDCG@10 0.4268  Hit@10 0.6623
+  twin in train    (     40 edges)  NDCG@10 0.5239  Hit@10 0.7750
+Embeddings saved to output\AMAZON\v3/han_amazon_lp_manual_8_s3.pt (serve with recommend.py)
+------------------------------------------------------------
+End Time: 2026-12-20_18:21:48  exit code 0
