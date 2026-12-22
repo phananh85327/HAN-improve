@@ -184,9 +184,11 @@ torch).
    LMSPS's extraction writes them). The launcher looks for the CSVs in
    `..\LMSPS\data\AMAZON_filtered`; if yours are elsewhere, run `set CSV=<folder>` first.
 2. **Start it** from the repo root: `recommend_api.bat` (port 8000), or `recommend_api.bat 8001`
-   for another port. It serves the 13 representative results above (HAN and metapath2vec at both
-   sizes, plus GAT). Its first line ends with `categories on (... products with a path, read in
-   ... s)`, or `categories off (...)` with the reason. It then prints each model it loaded (a result
+   for another port. It serves 9 of the representative results above: the automatic and manual
+   rows for HAN and metapath2vec at both sizes, plus GAT. The random rows are left out because the
+   report and the papers no longer use them; serve them with `recommend_api.py --emb` if needed.
+   Its first line ends with `categories on (... products with a path, read in ... s)`, or
+   `categories off (...)` with the reason. It then prints each model it loaded (a result
    that is not there is skipped with a message), then `Serving on http://127.0.0.1:8000/api/`.
    Keep the window open; Ctrl+C stops it.
 3. **Check it** in a browser: `http://127.0.0.1:8000/api/health`, then

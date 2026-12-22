@@ -65,7 +65,8 @@ def test_recommend_bats():
     """recommend_6path.bat / recommend_4path.bat: every label they call exists, recommend.py has
     every flag they pass, and they name one HAN and one metapath2vec result of each kind of path
     set, each a set of the right size in arch.py (the same automatic and manual sets for both
-    models), plus GAT. recommend_api.py serves exactly these results by default."""
+    models), plus GAT. recommend_api.py serves these results by default, without the random
+    draws."""
     src = open(os.path.join(REPO, 'recommend.py'), encoding='utf-8').read()
     named = set()
     for name, size in (('recommend_6path.bat', 6), ('recommend_4path.bat', 4)):
@@ -95,7 +96,9 @@ def test_recommend_bats():
             assert kinds['han'][kind] == kinds['m2v'][kind], (name, kind, kinds)
     api = open(os.path.join(REPO, 'recommend_api.py'), encoding='utf-8').read()
     served = re.search(r'^DEFAULT_EMB = .*?\)\]$', api, flags=re.M | re.S).group(0)
-    assert sorted(re.findall(r"'(\w+_s\d+)'", served)) == sorted(named), served
+    # the random draws are left out: the report and the papers no longer use them
+    expected = sorted(f for f in named if '_rand' not in f)
+    assert sorted(re.findall(r"'(\w+_s\d+)'", served)) == expected, served
 
 
 
