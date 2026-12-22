@@ -171,7 +171,7 @@ def test_skip_model():
         served = [m['name'] for m in api.route('/api/models')['models']]
         assert served == ['han_amazon_lp_manual_5_s1']
         assert status(api, '/api/products/n1/similar?models=popularity_s1') == 404
-        assert api.models.drop(['GAT']) == []
+        assert api.models.drop(['metapath2vec']) == []
 
 
 def test_without_category_files():

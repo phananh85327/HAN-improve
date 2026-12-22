@@ -65,8 +65,7 @@ def test_recommend_bats():
     """recommend_6path.bat / recommend_4path.bat: every label they call exists, recommend.py has
     every flag they pass, and they name one HAN and one metapath2vec result of each kind of path
     set, each a set of the right size in arch.py (the same automatic and manual sets for both
-    models), plus GAT. recommend_api.py serves these results by default, without the random
-    draws."""
+    models). recommend_api.py serves these results by default, without the random draws."""
     src = open(os.path.join(REPO, 'recommend.py'), encoding='utf-8').read()
     named = set()
     for name, size in (('recommend_6path.bat', 6), ('recommend_4path.bat', 4)):
@@ -79,11 +78,9 @@ def test_recommend_bats():
         assert flags and all(f"'{f}'" in src for f in flags), (name, flags)
         files = re.search(r'^set FILES=(.*)$', bat, flags=re.M).group(1).split()
         named |= set(files)
-        assert len(files) == len(set(files)) == 7 and 'gat_union_s1' in files, (name, files)
+        assert len(files) == len(set(files)) == 6, (name, files)
         kinds = {'han': {}, 'm2v': {}}
         for f in files:
-            if f == 'gat_union_s1':
-                continue
             model, key = f.split('_', 1)
             key = key.rsplit('_s', 1)[0]
             assert model in kinds and key in archs and len(archs[key][0]) == size, (name, f)

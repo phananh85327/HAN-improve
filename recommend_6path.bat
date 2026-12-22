@@ -1,7 +1,6 @@
 @echo off
 REM recommend_6path.bat -- recommend.py on the main representative result of each kind of
-REM meta-path set (6 paths), for HAN and for metapath2vec, plus GAT, with the same user and
-REM products.
+REM meta-path set (6 paths), for HAN and for metapath2vec, with the same user and products.
 REM
 REM   recommend_6path.bat <customer id> [ASIN] [ASIN]
 REM
@@ -16,7 +15,6 @@ REM   m2v_amazon_lp_v3_f6_a1_s1   metapath2vec on the same automatic set
 REM   m2v_amazon_lp_manual_6_s1   metapath2vec on the same manual set
 REM   m2v_amazon_lp_rand6_d2_s1   random: the median draw by metapath2vec's own validation BPR
 REM                               (HAN's pick, d3, is its second best)
-REM   gat_union_s1                GAT, the best model (no meta-paths)
 REM Popularity is left out: it gives every user the same bestsellers.
 REM
 REM customer id: the ID column of filtered_users.csv, or a user index 0-53568. The header of each
@@ -43,7 +41,7 @@ if not defined CSV set CSV=..\LMSPS\data\AMAZON_filtered
 set TOPK=10
 set RES=output\AMAZON\v3
 set OUT=output\AMAZON\v3_check
-set FILES=han_amazon_lp_v3_f6_a1_s1 han_amazon_lp_manual_6_s1 han_amazon_lp_rand6_d3_s1 m2v_amazon_lp_v3_f6_a1_s1 m2v_amazon_lp_manual_6_s1 m2v_amazon_lp_rand6_d2_s1 gat_union_s1
+set FILES=han_amazon_lp_v3_f6_a1_s1 han_amazon_lp_manual_6_s1 han_amazon_lp_rand6_d3_s1 m2v_amazon_lp_v3_f6_a1_s1 m2v_amazon_lp_manual_6_s1 m2v_amazon_lp_rand6_d2_s1
 set REPORT=%OUT%\recommend_6path_%USER_ID%.txt
 
 REM ---- environment (as in run_all.bat) ---------------------------------------------------

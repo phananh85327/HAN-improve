@@ -3,7 +3,7 @@
 """
 Recommendation API: the queries of recommend.py over HTTP, as JSON, for a front end.
 
-Serves saved results (the .pt files of train_han.py, train_gat.py, train_metapath2vec.py and
+Serves saved results (the .pt files of train_han.py, train_metapath2vec.py and
 popularity_baseline.py) with the same scoring as recommend.py: a user's products by dot product,
 similar products by cosine. Python's standard library on top of numpy and torch, so there is
 nothing new to install.
@@ -16,7 +16,7 @@ default from the folder of --products-csv (--categories-csv and --category-paths
 without them every product's category is null. They are for display only: no model reads them.
 
 Without --emb it serves the representative results of README "Example recommendations" without the
-random draws (HAN and metapath2vec on the automatic and manual sets at both sizes, plus GAT). It
+random draws (HAN and metapath2vec on the automatic and manual sets at both sizes). It
 listens on 127.0.0.1, this machine only, unless --host says otherwise, and allows calls from any
 origin (--cors) so a front end on another port can use it.
 
@@ -66,13 +66,12 @@ from recommend import (CATEGORY_TYPE, PRODUCT_TYPE, USER_TYPE, load_node_maps, l
 
 # the representative results (README "Example recommendations") without the random draws, which
 # the report and the papers no longer use: HAN and metapath2vec on the automatic set a1 and on the
-# manual set of the same size (M6, M5), at 6 paths and then at 4 paths, then GAT.
+# manual set of the same size (M6, M5), at 6 paths and then at 4 paths.
 DEFAULT_EMB = [f'output/AMAZON/v3/{name}.pt' for name in (
     'han_amazon_lp_v3_f6_a1_s1', 'han_amazon_lp_manual_6_s1',
     'm2v_amazon_lp_v3_f6_a1_s1', 'm2v_amazon_lp_manual_6_s1',
     'han_amazon_lp_v3_f4_a1_s1', 'han_amazon_lp_manual_5_s1',
-    'm2v_amazon_lp_v3_f4_a1_s1', 'm2v_amazon_lp_manual_5_s1',
-    'gat_union_s1')]
+    'm2v_amazon_lp_v3_f4_a1_s1', 'm2v_amazon_lp_manual_5_s1')]
 MAX_K = 100
 
 
@@ -180,7 +179,7 @@ def load_category_paths(categories_csv, category_paths_csv, keep):
 def set_kind(name, paths):
     """The kind of meta-path set a result was trained on, from its file name."""
     if not paths:
-        return 'none'               # GAT and popularity use no meta-paths
+        return 'none'               # a model without meta-paths, e.g. popularity
     if '_v3_' in name:
         return 'automatic (LMSPS)'
     if '_manual_' in name:
@@ -450,8 +449,7 @@ def main():
                     help='results to serve (.pt files, globs ok); default: the representative results')
     ap.add_argument('--skip-model', nargs='*', default=[], metavar='MODEL',
                     help='model families to leave out, as /api/models names them (HAN, '
-                         'metapath2vec, GAT, popularity); --skip-model GAT serves the report\'s '
-                         'version without GAT')
+                         'metapath2vec, popularity)')
     ap.add_argument('--root', type=str, default='data')
     ap.add_argument('--dataset', type=str, default='AMAZON')
     ap.add_argument('--products-csv', type=str, default='',

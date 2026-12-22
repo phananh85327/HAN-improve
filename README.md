@@ -134,7 +134,7 @@ Settings worth knowing:
 ## Example recommendations
 
 `recommend_6path.bat <customer id> [ASIN] [ASIN]` runs `recommend.py` on one representative result
-of each kind of path set, for HAN and for metapath2vec, plus GAT, with the same queries. It writes
+of each kind of path set, for HAN and for metapath2vec, with the same queries. It writes
 each model's top 10 for the user, and for each ASIN its 10 most similar products, to
 `output/AMAZON/v3_check/recommend_6path_<customer id>.txt`. `recommend_4path.bat` does the same
 for the 4-path results.
@@ -145,7 +145,6 @@ for the 4-path results.
 | Manual | `han_amazon_lp_manual_6_s1`, `m2v_amazon_lp_manual_6_s1` | `han_amazon_lp_manual_5_s1`, `m2v_amazon_lp_manual_5_s1` | Its main-comparison partner (M6, M5) |
 | Random, HAN | `han_amazon_lp_rand6_d3_s1` | `han_amazon_lp_rand4_d4_s1` | The median of the five draws of that size by HAN's validation BPR (0.2708, 0.2827): a typical draw, not the luckiest. The best by validation would be `rand6_d2` and `rand4_d3` |
 | Random, metapath2vec | `m2v_amazon_lp_rand6_d2_s1` | `m2v_amazon_lp_rand4_d2_s1` | The same rule on metapath2vec's own validation BPR (0.3374, 0.3733); their test Hit@10 (0.622, 0.583) is close to the mean of the five draws (0.613, 0.585). HAN's picks are its second-best and best draws, so they would not be typical for it. The best by validation would be `rand6_d4` and `rand4_d4` |
-| GAT | `gat_union_s1` | the same | The best model; no meta-paths |
 
 - **Seed 1 everywhere:** every set has a seed-1 run for both models; seeds 2-3 exist only for the
   main comparison.
@@ -184,11 +183,10 @@ torch).
    LMSPS's extraction writes them). The launcher looks for the CSVs in
    `..\LMSPS\data\AMAZON_filtered`; if yours are elsewhere, run `set CSV=<folder>` first.
 2. **Start it** from the repo root: `recommend_api.bat` (port 8000), or `recommend_api.bat 8001`
-   for another port. It serves 9 of the representative results above: the automatic and manual
-   rows for HAN and metapath2vec at both sizes, plus GAT. The random rows are left out because the
-   report and the papers no longer use them; serve them with `recommend_api.py --emb` if needed.
-   More options go in `API_ARGS` beforehand: `set API_ARGS=--skip-model GAT` serves the 8 results
-   without GAT, for the report's version without it.
+   for another port. It serves 8 of the representative results above: the automatic and manual
+   rows for HAN and metapath2vec at both sizes. The random rows are left out because the report
+   and the papers no longer use them; serve them with `recommend_api.py --emb` if needed. More
+   options go in `API_ARGS` beforehand, e.g. `set API_ARGS=--skip-model metapath2vec`.
    Its first line ends with `categories on (... products with a path, read in ... s)`, or
    `categories off (...)` with the reason. It then prints each model it loaded (a result
    that is not there is skipped with a message), then `Serving on http://127.0.0.1:8000/api/`.
@@ -197,7 +195,7 @@ torch).
    `http://127.0.0.1:8000/api/models`. Or `curl http://127.0.0.1:8000/api/models` (curl comes
    with Windows 10 and 11).
 4. **Try a query:** `http://127.0.0.1:8000/api/users?limit=5` lists a few users; take an `id` and
-   open `http://127.0.0.1:8000/api/users/<id>/recommendations?models=han_amazon_lp_manual_6_s1,gat_union_s1&k=10`.
+   open `http://127.0.0.1:8000/api/users/<id>/recommendations?models=han_amazon_lp_manual_6_s1,m2v_amazon_lp_manual_6_s1&k=10`.
 5. **From a front end:**
 
        const res = await fetch(`http://127.0.0.1:8000/api/users/${encodeURIComponent(customerId)}/recommendations?models=han_amazon_lp_manual_6_s1&k=10`);
