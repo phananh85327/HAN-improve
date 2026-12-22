@@ -187,6 +187,8 @@ torch).
    for another port. It serves 9 of the representative results above: the automatic and manual
    rows for HAN and metapath2vec at both sizes, plus GAT. The random rows are left out because the
    report and the papers no longer use them; serve them with `recommend_api.py --emb` if needed.
+   More options go in `API_ARGS` beforehand: `set API_ARGS=--skip-model GAT` serves the 8 results
+   without GAT, for the report's version without it.
    Its first line ends with `categories on (... products with a path, read in ... s)`, or
    `categories off (...)` with the reason. It then prints each model it loaded (a result
    that is not there is skipped with a message), then `Serving on http://127.0.0.1:8000/api/`.

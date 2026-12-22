@@ -162,6 +162,18 @@ def test_endpoints():
             assert status(api, path) == code, path
 
 
+def test_skip_model():
+    """--skip-model leaves out whole model families, in any case, and only those."""
+    with tempfile.TemporaryDirectory() as tmp:
+        api, _ = build(tmp)
+        assert api.models.drop(['Popularity']) == ['popularity_s1']
+        assert api.route('/api/health')['models'] == 1
+        served = [m['name'] for m in api.route('/api/models')['models']]
+        assert served == ['han_amazon_lp_manual_5_s1']
+        assert status(api, '/api/products/n1/similar?models=popularity_s1') == 404
+        assert api.models.drop(['GAT']) == []
+
+
 def test_without_category_files():
     """Without the category files the API answers as before: the same items, scores and order, and
     every category null. The files are found next to products.csv by default."""
@@ -220,6 +232,7 @@ def test_http():
 
 if __name__ == '__main__':
     test_endpoints()
+    test_skip_model()
     test_without_category_files()
     test_http()
     print('ok')

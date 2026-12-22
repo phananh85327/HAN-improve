@@ -268,6 +268,17 @@ class Models:
                              'val_bpr': blob.get('best_val_loss')}}
             return self.loaded[name]
 
+    def drop(self, families):
+        """Leaves out the results of these model families (as /api/models names them, any case) and
+        returns their names."""
+        skip = {family.lower() for family in families}
+        names = [name for name in list(self.paths)
+                 if self.get(name)['info']['model'].lower() in skip]
+        for name in names:
+            del self.paths[name]
+            self.loaded.pop(name, None)
+        return names
+
     def normed(self, name):
         """Unit-length product embeddings for cosine similarity (None for popularity's single
         number), computed on the first "similar products" query."""
@@ -437,6 +448,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--emb', nargs='*', default=None,
                     help='results to serve (.pt files, globs ok); default: the representative results')
+    ap.add_argument('--skip-model', nargs='*', default=[], metavar='MODEL',
+                    help='model families to leave out, as /api/models names them (HAN, '
+                         'metapath2vec, GAT, popularity); --skip-model GAT serves the report\'s '
+                         'version without GAT')
     ap.add_argument('--root', type=str, default='data')
     ap.add_argument('--dataset', type=str, default='AMAZON')
     ap.add_argument('--products-csv', type=str, default='',
@@ -470,6 +485,12 @@ def main():
           f'titles {"on" if catalog.products else "off (no --products-csv)"}, '
           f'customer ids {"on" if catalog.cid_to_uid else "off (no --users-csv)"}, categories {categories}')
     api = Api(catalog, Models(paths, catalog))
+    if args.skip_model:
+        left_out = api.models.drop(args.skip_model)
+        print(f'left out ({", ".join(args.skip_model)}): '
+              f'{", ".join(left_out) or "nothing matched"}')
+        if not api.models.paths:
+            raise SystemExit('no result left to serve')
     for name in api.models.paths:   # load each once now: a wrong file fails here, not on a request
         info = api.models.get(name)['info']
         print(f'  {name}: {info["model"]}, {info["kind"]}, test Hit@10 {info["test_hit10"]}')
